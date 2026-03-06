@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sacos para Lixo - Wiki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="app"></div>
+
+    <script>
+        // Dados do catálogo - agora com dimensões do saco em cm
+        const catalogData = [
+            { codigo: "846557", ref: "4333", cor: "AZUL", tipo: "LEVE", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "10 - 12", resistNum: 11 },
+            { codigo: "846558", ref: "6663", cor: "AZUL", tipo: "PESADO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "16 - 20", resistNum: 18 },
+            { codigo: "846567", ref: "4341", cor: "CINZA", tipo: "MEDIO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "13 - 15", resistNum: 14 },
+            { codigo: "846479", ref: "6016", cor: "MARROM", tipo: "MEDIO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "13 - 15", resistNum: 14 },
+            { codigo: "846496", ref: "4332", cor: "PRETO", tipo: "LEVE", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "10 - 12", resistNum: 11 },
+            { codigo: "846497", ref: "4338", cor: "PRETO", tipo: "MEDIO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "13 - 15", resistNum: 14 },
+            { codigo: "846552", ref: "5466", cor: "PRETO", tipo: "PESADO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "16 - 20", resistNum: 18 },
+            { codigo: "846480", ref: "5437", cor: "TRANSPARENTE", tipo: "MEDIO", cap: "105 L", capNum: 105, medida: "75 x 85", largura: 75, altura: 85, qtd: "100 UN", fab: "INDUPLAST", resist: "13 - 15", resistNum: 14 },
+            { codigo: "846574", ref: "5587", cor: "AMARELO", tipo: "LEVE", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846489", ref: "5491", cor: "AZUL", tipo: "LEVE", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846485", ref: "5515", cor: "CINZA", tipo: "LEVE", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846492", ref: "5409", cor: "PRETO", tipo: "LEVE", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846876", ref: "6899", cor: "TRANSPARENTE", tipo: "MEDIO", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846482", ref: "5516", cor: "VERMELHO", tipo: "LEVE", cap: "20 L", capNum: 20, medida: "40 x 45", largura: 40, altura: 45, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846472", ref: "6230", cor: "AMARELO", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846559", ref: "5428", cor: "AZUL", tipo: "LEVE", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "12 - 14", resistNum: 13 },
+            { codigo: "846490", ref: "5768", cor: "AZUL", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846560", ref: "6664", cor: "AZUL", tipo: "PESADO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "17 - 20", resistNum: 18.5 },
+            { codigo: "846487", ref: "6014", cor: "CINZA", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846475", ref: "6618", cor: "LARANJA", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846554", ref: "5371", cor: "PRETO", tipo: "LEVE", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "12 - 14", resistNum: 13 },
+            { codigo: "846498", ref: "5379", cor: "PRETO", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846555", ref: "5467", cor: "PRETO", tipo: "PESADO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "17 - 20", resistNum: 18.5 },
+            { codigo: "846688", ref: "5460", cor: "TRANSPARENTE", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846477", ref: "6231", cor: "VERDE", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846877", ref: "5416", cor: "VERMELHO", tipo: "LEVE", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "12 - 14", resistNum: 13 },
+            { codigo: "846530", ref: "6478", cor: "VERMELHO", tipo: "MEDIO", cap: "200 L", capNum: 200, medida: "90 x 100", largura: 90, altura: 100, qtd: "100 UN", fab: "INDUPLAST", resist: "15 - 17", resistNum: 16 },
+            { codigo: "846473", ref: "6623", cor: "AMARELO", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846491", ref: "6619", cor: "AZUL", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846488", ref: "5897", cor: "CINZA", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846476", ref: "6622", cor: "LARANJA", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846573", ref: "6624", cor: "MARROM", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846879", ref: "6501", cor: "PRETO", tipo: "BRUTO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "25 - 30", resistNum: 27.5 },
+            { codigo: "846499", ref: "6287", cor: "PRETO", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846481", ref: "5898", cor: "TRANSPARENTE", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846478", ref: "6621", cor: "VERDE", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846878", ref: "6898", cor: "VERMELHO", tipo: "BRUTO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "25 - 30", resistNum: 27.5 },
+            { codigo: "846484", ref: "6620", cor: "VERMELHO", tipo: "PESADO", cap: "300 L", capNum: 300, medida: "120 x 140", largura: 120, altura: 140, qtd: "50 UN", fab: "INDUPLAST", resist: "20 - 25", resistNum: 22.5 },
+            { codigo: "846556", ref: "5703", cor: "AZUL", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 55", largura: 55, altura: 55, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846486", ref: "5784", cor: "CINZA", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 55", largura: 55, altura: 55, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846474", ref: "5973", cor: "LARANJA", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 55", largura: 55, altura: 55, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846493", ref: "5433", cor: "PRETO", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 55", largura: 55, altura: 55, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846698", ref: "6271", cor: "TRANSPARENTE", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 60", largura: 55, altura: 60, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846568", ref: "6324", cor: "VERMELHO", tipo: "LEVE", cap: "40 L", capNum: 40, medida: "55 x 55", largura: 55, altura: 55, qtd: "100 UN", fab: "INDUPLAST", resist: "4 - 6", resistNum: 5 },
+            { codigo: "846575", ref: "6671", cor: "AMARELO", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846531", ref: "6376", cor: "AZUL", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846566", ref: "6369", cor: "CINZA", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846571", ref: "6673", cor: "LARANJA", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846572", ref: "6672", cor: "MARROM", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846494", ref: "6272", cor: "PRETO", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846732", ref: "6436", cor: "TRANSPARENTE", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846570", ref: "6626", cor: "VERDE", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846483", ref: "6375", cor: "VERMELHO", tipo: "LEVE", cap: "60 L", capNum: 60, medida: "55 x 70", largura: 55, altura: 70, qtd: "100 UN", fab: "INDUPLAST", resist: "6 - 8", resistNum: 7 },
+            { codigo: "846733", ref: "01211X...", cor: "INFECT BRANCO", tipo: "LEVE", cap: "105 L", capNum: 105, medida: "75 x 80", largura: 75, altura: 80, qtd: "100 UN", fab: "ARAKEN", resist: "10 - 12", resistNum: 11 },
+            { codigo: "846881", ref: "01211X...", cor: "INFECT BRANCO", tipo: "LEVE", cap: "200 L", capNum: 200, medida: "90 x 90", largura: 90, altura: 90, qtd: "100 UN", fab: "ARAKEN", resist: "12 - 14", resistNum: 13 },
+            { codigo: "846880", ref: "01211X...", cor: "INFECT BRANCO", tipo: "LEVE", cap: "30 L", capNum: 30, medida: "55 x 65", largura: 55, altura: 65, qtd: "100 UN", fab: "ARAKEN", resist: "4 - 5", resistNum: 4.5 },
+            { codigo: "846734", ref: "01211X...", cor: "INFECT BRANCO", tipo: "LEVE", cap: "50 L", capNum: 50, medida: "55 x 60", largura: 55, altura: 60, qtd: "100 UN", fab: "ARAKEN", resist: "6 - 8", resistNum: 7 },
+        ];
+
+        // Estado da aplicação
+        let state = {
+            view: 'catalog',
+            searchTerm: '',
+            filterCapacidade: '',
+            filterResistencia: '',
+            calcData: {
+                tipoRecipiente: 'cilindro',
+                largura: '',
+                profundidade: '',
+                altura: '',
+                diametro: '',
+                litros: ''
+            }
+        };
+
+        // Debounce para evitar re-renderizações excessivas
+        let debounceTimer;
+        function debouncedRender() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => render(), 100);
+        }
+
+        // Funções de filtro
+        function getFilteredCatalog() {
+            let filtered = catalogData;
+
+            // Filtro de busca universal
+            if (state.searchTerm) {
+                filtered = filtered.filter(item => 
+                    Object.values(item).some(val => 
+                        String(val).toLowerCase().includes(state.searchTerm.toLowerCase())
+                    )
+                );
+            }
+
+            // Filtro de capacidade - mostra sacos com capacidade igual ou acima
+            if (state.filterCapacidade) {
+                const targetCap = parseFloat(state.filterCapacidade);
+                filtered = filtered.filter(item => item.capNum >= targetCap)
+                    .sort((a, b) => a.capNum - b.capNum);
+            }
+
+            // Filtro de resistência
+            if (state.filterResistencia) {
+                const targetRes = parseFloat(state.filterResistencia);
+                filtered = filtered.sort((a, b) => 
+                    Math.abs(a.resistNum - targetRes) - Math.abs(b.resistNum - targetRes)
+                );
+            }
+
+            return filtered;
+        }
+
+        // Funções de cálculo
+        function getRecommendations() {
+            if (state.view !== 'calculator') return { sacos: [], calcInfo: null };
+            
+            const L = parseFloat(state.calcData.largura) || 0;
+            const P = parseFloat(state.calcData.profundidade) || 0;
+            const A = parseFloat(state.calcData.altura) || 0;
+            const D = parseFloat(state.calcData.diametro) || 0;
+            const Litros = parseFloat(state.calcData.litros) || 0;
+
+            let sacoNecessario = null;
+            let calcInfo = null;
+
+            if (state.calcData.tipoRecipiente === 'retangular' && L > 0 && P > 0 && A > 0) {
+                // Retangular: calcula dimensões do saco
+                sacoNecessario = {
+                    largura: Math.round((L + P) * 1.1 * 10) / 10,
+                    altura: Math.round((A + (Math.min(L, P) / 2) + 10) * 10) / 10,
+                    tipo: 'retangular'
+                };
+                calcInfo = {
+                    largura: sacoNecessario.largura,
+                    altura: sacoNecessario.altura,
+                    tipo: 'retangular'
+                };
+            } else if (state.calcData.tipoRecipiente === 'cilindro') {
+                if (D > 0 && A > 0) {
+                    // Caso 1: Tem diâmetro e altura
+                    sacoNecessario = {
+                        largura: Math.round(D * 1.6 * 10) / 10,
+                        altura: Math.round((A + 15) * 10) / 10,
+                        tipo: 'cilindro_completo'
+                    };
+                    calcInfo = {
+                        largura: sacoNecessario.largura,
+                        altura: sacoNecessario.altura,
+                        tipo: 'cilindro_completo'
+                    };
+                } else if (D > 0 && Litros > 0) {
+                    // Caso 2: Tem diâmetro e litros - calcula altura
+                    const alturaEstimada = (Litros * 1273) / (D * D);
+                    sacoNecessario = {
+                        largura: Math.round(D * 1.6 * 10) / 10,
+                        altura: Math.round((alturaEstimada + 15) * 10) / 10,
+                        tipo: 'cilindro_estimado',
+                        alturaEstimada: Math.round(alturaEstimada * 10) / 10
+                    };
+                    calcInfo = {
+                        alturaEstimada: sacoNecessario.alturaEstimada,
+                        largura: sacoNecessario.largura,
+                        altura: sacoNecessario.altura,
+                        tipo: 'cilindro_estimado'
+                    };
+                }
+            }
+
+            if (!sacoNecessario) return { sacos: [], calcInfo: null };
+
+            // Filtra sacos que se encaixam nas dimensões necessárias
+            // Um saco se encaixa se: altura >= altura necessária E largura >= largura necessária
+            const sacos = catalogData.filter(item => 
+                item.altura >= sacoNecessario.altura && 
+                item.largura >= sacoNecessario.largura
+            ).sort((a, b) => {
+                // Calcula a distância total de cada saco em relação às dimensões necessárias
+                // Prioriza sacos que são EXATAMENTE o tamanho necessário (ou muito próximos)
+                const distA = Math.abs(a.altura - sacoNecessario.altura) + Math.abs(a.largura - sacoNecessario.largura);
+                const distB = Math.abs(b.altura - sacoNecessario.altura) + Math.abs(b.largura - sacoNecessario.largura);
+                return distA - distB;
+            });
+
+            return { sacos, calcInfo, sacoNecessario };
+        }
+
+        // Renderização
+        function render() {
+            const app = document.getElementById('app');
+            const filteredCatalog = getFilteredCatalog();
+            const recommendations = getRecommendations();
+
+            app.innerHTML = `
+                <div class="min-h-screen bg-gray-50 text-slate-900 pb-12">
+                    <header class="bg-blue-600 text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                                <h1 class="text-xl font-bold uppercase tracking-tight">Sacos para Lixo - Wiki</h1>
+                            </div>
+                            <div class="flex bg-blue-700 p-1 rounded-lg">
+                                <button onclick="switchView('catalog')" class="px-4 py-1.5 rounded-md text-sm font-bold transition ${state.view === 'catalog' ? 'bg-white text-blue-600' : 'text-blue-100'}">
+                                    Catálogo
+                                </button>
+                                <button onclick="switchView('calculator')" class="px-4 py-1.5 rounded-md text-sm font-bold transition ${state.view === 'calculator' ? 'bg-white text-blue-600' : 'text-blue-100'}">
+                                    Cálculo
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main class="max-w-6xl mx-auto px-4 mt-8">
+                        ${state.view === 'catalog' ? `
+                            <div class="space-y-6">
+                                <h2 class="text-2xl font-bold">Catálogo de Produtos</h2>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-6 rounded-xl border border-gray-200">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 mb-2">Buscar por qualquer campo</label>
+                                        <div class="relative">
+                                            <svg class="absolute left-3 top-2.5 text-gray-400 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                            </svg>
+                                            <input type="text" placeholder="Código, cor, fabricante..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none transition" value="${state.searchTerm}" oninput="updateSearch(this.value)">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 mb-2">Capacidade (L)</label>
+                                        <input type="number" placeholder="Ex: 105" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none transition" value="${state.filterCapacidade}" oninput="updateCapacidade(this.value)">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 mb-2">Resistência (kg)</label>
+                                        <input type="number" placeholder="Ex: 15" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none transition" value="${state.filterResistencia}" oninput="updateResistencia(this.value)">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    ${filteredCatalog.map((item, i) => `
+                                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                                            <div class="flex justify-between items-start mb-3">
+                                                <div>
+                                                    <span class="text-[10px] font-bold text-gray-400 block">REF: ${item.ref}</span>
+                                                    <span class="text-[9px] text-gray-500 block">CÓD: ${item.codigo}</span>
+                                                    <span class="text-[9px] text-gray-500 font-semibold">${item.fab}</span>
+                                                </div>
+                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${item.tipo === 'PESADO' ? 'bg-orange-100 text-orange-700' : item.tipo === 'BRUTO' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}">${item.tipo}</span>
+                                            </div>
+                                            <h3 class="font-bold text-lg">${item.cor}</h3>
+                                            <p class="text-sm text-gray-500 mb-4">${item.cap} — ${item.medida} cm</p>
+                                            <div class="flex justify-between text-xs pt-3 border-t">
+                                                <span class="text-gray-400 font-bold uppercase">Resistência</span>
+                                                <span class="font-bold">${item.resist} kg</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="space-y-8">
+                                <h2 class="text-2xl font-bold flex items-center gap-2">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    Calculadora de Saco Ideal
+                                </h2>
+                                <div class="grid md:grid-cols-2 gap-8">
+                                    <div class="space-y-4">
+                                        <div class="flex gap-2 p-1 bg-gray-100 rounded-lg">
+                                            <button onclick="setTipo('cilindro')" class="flex-1 py-2 rounded-md text-xs font-bold transition ${state.calcData.tipoRecipiente === 'cilindro' ? 'bg-white shadow text-blue-600' : 'text-gray-500'}">Cilíndrico</button>
+                                            <button onclick="setTipo('retangular')" class="flex-1 py-2 rounded-md text-xs font-bold transition ${state.calcData.tipoRecipiente === 'retangular' ? 'bg-white shadow text-blue-600' : 'text-gray-500'}">Retangular</button>
+                                        </div>
+                                        <div class="grid gap-4">
+                                            ${state.calcData.tipoRecipiente === 'cilindro' ? `
+                                                <div>
+                                                    <label class="block text-xs font-bold text-gray-600 mb-1">Diâmetro (cm)</label>
+                                                    <input type="text" inputmode="decimal" placeholder="Ex: 30" value="${state.calcData.diametro}" oninput="updateCalc('diametro', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                </div>
+                                                <div class="grid grid-cols-2 gap-4">
+                                                    <div>
+                                                        <label class="block text-xs font-bold text-gray-600 mb-1">Altura (cm)</label>
+                                                        <input type="text" inputmode="decimal" placeholder="Ex: 50" value="${state.calcData.altura}" oninput="updateCalc('altura', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block text-xs font-bold text-gray-600 mb-1">OU Litros (L)</label>
+                                                        <input type="text" inputmode="decimal" placeholder="Ex: 100" value="${state.calcData.litros}" oninput="updateCalc('litros', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                    </div>
+                                                </div>
+                                            ` : `
+                                                <div class="grid grid-cols-2 gap-4">
+                                                    <div>
+                                                        <label class="block text-xs font-bold text-gray-600 mb-1">Largura (cm)</label>
+                                                        <input type="text" inputmode="decimal" placeholder="Ex: 40" value="${state.calcData.largura}" oninput="updateCalc('largura', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block text-xs font-bold text-gray-600 mb-1">Prof. (cm)</label>
+                                                        <input type="text" inputmode="decimal" placeholder="Ex: 30" value="${state.calcData.profundidade}" oninput="updateCalc('profundidade', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs font-bold text-gray-600 mb-1">Altura (cm)</label>
+                                                    <input type="text" inputmode="decimal" placeholder="Ex: 50" value="${state.calcData.altura}" oninput="updateCalc('altura', this.value);" class="w-full p-3 bg-gray-50 rounded-lg border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none">
+                                                </div>
+                                            `}
+                                        </div>
+                                    </div>
+                                    <div class="bg-blue-50 p-6 rounded-xl flex flex-col justify-center border border-blue-100">
+                                        <div class="flex items-center gap-2 text-blue-700 font-bold mb-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            <span class="text-xs uppercase tracking-wider">Como funciona</span>
+                                        </div>
+                                        <p class="text-sm text-blue-800/70 leading-relaxed mb-4">
+                                            <strong>Cilíndrico:</strong> Insira o diâmetro e altura OU diâmetro e litros. A calculadora estima o tamanho ideal do saco.
+                                        </p>
+                                        <p class="text-sm text-blue-800/70 leading-relaxed">
+                                            <strong>Retangular:</strong> Insira largura, profundidade e altura para obter a medida exata do saco.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                ${recommendations.calcInfo ? `
+                                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-200 fade-in">
+                                        <h3 class="font-bold text-purple-900 mb-3">Dimensões Calculadas do Saco Necessário</h3>
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                            ${recommendations.calcInfo.tipo === 'cilindro_estimado' ? `
+                                                <div class="bg-white p-4 rounded-lg">
+                                                    <p class="text-xs text-gray-500 font-bold mb-1">Altura Estimada da Lixeira</p>
+                                                    <p class="text-2xl font-bold text-purple-700">${recommendations.calcInfo.alturaEstimada} cm</p>
+                                                </div>
+                                            ` : ''}
+                                            <div class="bg-white p-4 rounded-lg">
+                                                <p class="text-xs text-gray-500 font-bold mb-1">Largura do Saco</p>
+                                                <p class="text-2xl font-bold text-purple-700">${recommendations.calcInfo.largura} cm</p>
+                                            </div>
+                                            <div class="bg-white p-4 rounded-lg">
+                                                <p class="text-xs text-gray-500 font-bold mb-1">Altura do Saco</p>
+                                                <p class="text-2xl font-bold text-purple-700">${recommendations.calcInfo.altura} cm</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                ${recommendations.sacos.length > 0 ? `
+                                    <div class="space-y-4 fade-in">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-lg font-bold text-gray-700">Sacos que se Encaixam (${recommendations.sacoNecessario.largura} x ${recommendations.sacoNecessario.altura} cm)</h3>
+                                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">${recommendations.sacos.length} Opções</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                            ${recommendations.sacos.map((item, idx) => `
+                                                <div class="bg-white p-5 rounded-xl border-2 border-green-200 bg-green-50 hover:shadow-md transition cursor-default">
+                                                    <div class="flex items-center gap-2 mb-3">
+                                                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                                        </svg>
+                                                        <span class="text-xs font-bold text-green-700">Se Encaixa</span>
+                                                    </div>
+                                                    <h4 class="font-bold text-lg mb-2">${item.cor}</h4>
+                                                    <div class="space-y-1 text-xs text-gray-600">
+                                                        <p><strong>Ref:</strong> ${item.ref}</p>
+                                                        <p><strong>Cód:</strong> ${item.codigo}</p>
+                                                        <p><strong>Fab:</strong> ${item.fab}</p>
+                                                        <p><strong>Capacidade:</strong> ${item.cap}</p>
+                                                        <p><strong>Medida:</strong> ${item.medida} cm</p>
+                                                        <p><strong>Tipo:</strong> ${item.tipo}</p>
+                                                        <p><strong>Resistência:</strong> ${item.resist} kg</p>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : recommendations.calcInfo ? `
+                                    <div class="bg-red-50 border-2 border-red-200 rounded-xl p-6">
+                                        <div class="flex items-center gap-2 text-red-700 font-bold mb-2">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                            </svg>
+                                            <span>Nenhum saco disponível</span>
+                                        </div>
+                                        <p class="text-sm text-red-700">Não há sacos disponíveis que se encaixem nas dimensões necessárias (${recommendations.sacoNecessario.largura} x ${recommendations.sacoNecessario.altura} cm).</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `}
+                    </main>
+                </div>
+            `;
+        }
+
+        // Funções de controle
+        function switchView(view) {
+            state.view = view;
+            render();
+        }
+
+        function updateSearch(term) {
+            state.searchTerm = term;
+            debouncedRender();
+        }
+
+        function updateCapacidade(value) {
+            state.filterCapacidade = value;
+            debouncedRender();
+        }
+
+        function updateResistencia(value) {
+            state.filterResistencia = value;
+            debouncedRender();
+        }
+
+        function setTipo(tipo) {
+            state.calcData = {
+                tipoRecipiente: tipo,
+                largura: '',
+                profundidade: '',
+                altura: '',
+                diametro: '',
+                litros: ''
+            };
+            render();
+        }
+
+        function updateCalc(field, value) {
+            state.calcData[field] = value;
+            debouncedRender();
+        }
+
+        // Inicializar
+        render();
+    </script>
+</body>
+</html>
